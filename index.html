@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#071a30" />
+  <title>ROQUETE LEAGUE — Turbo Cup</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell" aria-label="Roquete League game">
+    <canvas id="game" aria-label="3D cartoon football arena"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">R</span><div><b>ROQUETE <i>LEAGUE</i></b><small>TURBO CUP · SEASON 01</small></div></div>
+      <div class="top-actions"><span class="live-dot"></span><span class="live-label" data-i18n="live">LIVE MATCH</span><button id="lang" class="lang-btn" aria-label="Change language">PT</button></div>
+    </header>
+    <section class="scoreboard" aria-live="polite">
+      <div class="team blue-team"><span class="team-name" data-i18n="you">YOU</span><strong id="score-blue">0</strong></div>
+      <div class="clock-wrap"><small data-i18n="match">MATCH</small><b id="clock">1:30</b></div>
+      <div class="team orange-team"><strong id="score-orange">0</strong><span class="team-name" data-i18n="rivals">RIVALS</span></div>
+    </section>
+    <div class="boost-widget"><div class="boost-label"><span data-i18n="boost">BOOST</span><b id="boost-num">100</b></div><div class="boost-track"><div id="boost-fill"></div></div><div class="boost-tip" data-i18n="boostTip">HOLD SHIFT / B</div></div>
+    <div class="mini-hud"><span class="hud-key">WASD</span><span data-i18n="drive">DRIVE</span><span class="hud-sep">·</span><span class="hud-key">SPACE</span><span data-i18n="jump">JUMP</span></div>
+    <div id="toast" class="toast" aria-live="assertive"></div>
+    <div id="overlay" class="overlay">
+      <div class="overlay-card">
+        <div class="eyebrow"><span></span><span data-i18n="arcade">ARCADE FOOTBALL · 1V1</span><span></span></div>
+        <h1><span>ROQUETE</span><br/><em>LEAGUE</em></h1>
+        <p class="intro" data-i18n="intro">Strap in. Hit the field. Score big.</p>
+        <div class="quick-controls"><div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span data-i18n="steer">STEER & DRIVE</span></div><div><kbd>SPACE</kbd><span data-i18n="hop">JUMP</span></div><div><kbd>SHIFT</kbd><span data-i18n="turbo">TURBO</span></div></div>
+        <button id="play" class="play-btn"><span data-i18n="play">KICK OFF</span><b>↗</b></button>
+        <div class="footnote" data-i18n="footnote">FIRST TO 5 · 90 SECOND MATCH</div>
+      </div>
+      <div id="result-card" class="result-card hidden"><div class="result-icon">✦</div><p class="eyebrow" data-i18n="final">FINAL WHISTLE</p><h2 id="result-title">YOU WIN!</h2><p id="result-copy"></p><button id="rematch" class="play-btn"><span data-i18n="again">PLAY AGAIN</span><b>↻</b></button></div>
+    </div>
+    <div class="touch-controls" aria-label="Touch controls">
+      <div class="touch-steer"><button data-control="left" aria-label="Steer left">◀</button><button data-control="right" aria-label="Steer right">▶</button><div><button data-control="forward" aria-label="Drive forward">▲</button><button data-control="back" aria-label="Reverse">▼</button></div></div>
+      <div class="touch-actions"><button data-control="jump" class="jump-control">JUMP</button><button data-control="boost" class="boost-control">BOOST</button></div>
+    </div>
+    <div class="pause-hint">ESC <span data-i18n="pause">PAUSE</span></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
