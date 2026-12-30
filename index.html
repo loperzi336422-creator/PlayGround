@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#071b26" />
+  <title>Turbo Arena — Rocket Car Football</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <div id="viewport" aria-label="3D football arena">
+      <div id="loading" class="loading"><span class="spinner"></span><span>BUILDING THE ARENA</span></div>
+      <div class="topbar">
+        <a class="brand" href="#" aria-label="Turbo Arena home"><span class="brand-mark">T<span>+</span></span><span class="brand-name">TURBO<span>ARENA</span></span></a>
+        <div class="top-right"><span class="live-pill"><i></i><span data-i18n="live">LIVE MATCH</span></span><button id="sound-btn" class="icon-btn" aria-label="Toggle sound">♫</button><button id="lang-btn" class="lang-btn">ES</button></div>
+      </div>
+      <section id="scoreboard" class="scoreboard hidden" aria-live="polite">
+        <div class="score-team blue"><span class="team-dot"></span><span data-i18n="you">YOU</span></div>
+        <div id="score-left" class="score-number">0</div><div class="score-divider">:</div><div id="score-right" class="score-number">0</div>
+        <div class="score-team orange"><span data-i18n="rivals">RIVALS</span><span class="team-dot"></span></div>
+        <div id="match-clock" class="match-clock">02:00</div>
+      </section>
+      <div class="match-tag hidden" id="match-tag"><span></span><span data-i18n="ranked">ARCADE MATCH · 1V1</span></div>
+      <div class="boost-panel hidden" id="boost-panel"><span class="boost-label" data-i18n="boost">BOOST</span><div class="boost-track"><i id="boost-fill"></i></div><b id="boost-value">100</b></div>
+      <div class="toast hidden" id="toast"></div>
+      <div class="crosshair"><span></span></div>
+      <div class="mobile-controls" id="mobile-controls">
+        <div class="drive-pad"><button data-key="a" aria-label="Steer left">◀</button><button data-key="d" aria-label="Steer right">▶</button></div>
+        <div class="action-pad"><button data-key="shift" class="boost-touch">BOOST</button><button data-key="w" class="accelerate-touch">GO</button><button data-key="space" class="jump-touch">JUMP</button></div>
+      </div>
+      <div id="menu-screen" class="screen menu-screen">
+        <div class="menu-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="eyebrow">THE ARENA IS YOURS</span><span class="eyebrow-line"></span></div>
+          <h1><span data-i18n="title1">KICK</span><br><span class="title-outline" data-i18n="title2">IT INTO</span><br><span data-i18n="title3">OVERDRIVE<span class="title-period">.</span></span></h1>
+          <p class="hero-copy" data-i18n="intro">Rocket-powered cars. One giant ball. No brakes.<br>Score more goals before the clock runs out.</p>
+          <button id="play-btn" class="play-btn"><span data-i18n="play">PLAY MATCH</span><span class="play-arrow">↗</span></button>
+          <div class="menu-foot"><span class="pulse-dot"></span><span data-i18n="ready">1V1 ARCADE · READY WHEN YOU ARE</span></div>
+        </div>
+        <div class="menu-hint"><span class="hint-key">W A S D</span><span data-i18n="drive">DRIVE</span><span class="hint-key">SHIFT</span><span data-i18n="boost">BOOST</span><span class="hint-key">SPACE</span><span data-i18n="jump">JUMP</span></div>
+      </div>
+      <div id="result-screen" class="screen result-screen hidden">
+        <div class="result-card"><div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="fulltime">FULL TIME</span><span class="eyebrow-line"></span></div><h2 id="result-title">VICTORY!</h2><p id="result-score">2 — 1</p><p class="result-sub" data-i18n="rematch">The crowd wants a rematch.</p><div class="result-actions"><button id="rematch-btn" class="play-btn"><span data-i18n="rematchBtn">REMATCH</span><span class="play-arrow">↗</span></button><button id="menu-btn" class="secondary-btn" data-i18n="back">BACK TO MENU</button></div></div>
+      </div>
+      <div class="bottom-hud"><div class="hud-left"><span class="ball-icon">●</span><span data-i18n="ballcam">BALL CAM</span><span class="toggle-pill"><i></i></span><span class="hud-separator"></span><span id="status-text" data-i18n="kickoff">KICKOFF IN 3</span></div><div class="hud-right"><span class="connection"><i></i><span data-i18n="connection">CONNECTED</span></span><span class="hud-separator"></span><span>FPS <b id="fps">60</b></span></div></div>
+    </div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
